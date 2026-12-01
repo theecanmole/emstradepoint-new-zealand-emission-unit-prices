@@ -4,28 +4,28 @@
 
 ## latest data
 (today <- Sys.Date())
-[1] "2026-11-21"
-https://www.emstradepoint.co.nz/documents/977/NZUTrades_JZm4YBR.csv
+[1] "2026-12-01"
+https://www.emstradepoint.co.nz/documents/977/NZUTrades_NWgn093.csv
 
 # download and read in the latest trades data
-NZUTrades_JZm4YBR <- read.csv( file ="https://www.emstradepoint.co.nz/documents/977/NZUTrades_JZm4YBR.csv", header = TRUE)
+NZUTrades_NWgn093 <- read.csv( file ="https://www.emstradepoint.co.nz/documents/977/NZUTrades_NWgn093.csv", header = TRUE)
 
 # Create and write a .csv formatted data file to the working directory
-write.csv(NZUTrades_JZm4YBR, file = "NZUTrades_JZm4YBR.csv", row.names = FALSE)
+write.csv(NZUTrades_NWgn093, file = "NZUTrades_NWgn093.csv", row.names = FALSE)
 
 # make second dataframe to use, edit and reformat
-Tradeslatest <- NZUTrades_JZm4YBR
+Tradeslatest <- NZUTrades_NWgn093
 
 str(Tradeslatest)
 'data.frame':	600 obs. of  11 variables:
- $ Trade.ID        : int  40489 40488 40480 40447 40422 40421 40419 40385 40282 40281 ...
- $ Date...Time     : chr  "2026-11-13 15:48" "2026-11-13 15:47" "2026-11-13 14:52" "2026-11-12 15:39" ...
+ $ Trade.ID        : int  40823 40794 40557 40556 40555 40554 40543 40542 40541 40489 ...
+ $ Date...Time     : chr  "2026-11-25 13:45" "2026-11-24 13:45" "2026-11-17 12:31" "2026-11-17 12:31" ...
  $ Product         : chr  "CP-NZU" "CP-NZU" "CP-NZU" "CP-NZU" ...
- $ Delivery.Period : chr  "17-Nov-26" "17-Nov-26" "17-Nov-26" "16-Nov-26" ...
- $ Quantity        : int  73 1000 1000 101 212 30500 2000 100 200 167 ...
- $ Unit.Price      : num  49.8 49.5 49.5 49.5 50 ...
- $ Total.Quantity  : int  73 1000 1000 101 212 30500 2000 100 200 167 ...
- $ Value           : num  3632 49500 49500 5000 10600 ...
+ $ Delivery.Period : chr  "27-Nov-26" "26-Nov-26" "19-Nov-26" "19-Nov-26" ...
+ $ Quantity        : int  150 1000 200 413 50 1000 2000 500 1000 73 ...
+ $ Unit.Price      : num  48 47.5 50 50 50 ...
+ $ Total.Quantity  : int  150 1000 200 413 50 1000 2000 500 1000 73 ...
+ $ Value           : num  7200 47500 10000 20650 2500 ...
  $ Off.Market.Trade: chr  "" "" "" "" ...
  $ Broker          : chr  "N" "N" "N" "N" ...
  $ Anonymous       : chr  "Y" "Y" "Y" "Y" ...
@@ -36,18 +36,26 @@ names(Tradeslatest)[4] <- "Delivery.Date"
 str(Tradeslatest)
 
 # check most recent trading dates and time and formats
-Tradeslatest[["Date...Time"]][1]          # 13 Nov most recent trade date is yyyy-mm-dd hh-ss (previously sometimes date is mm-dd-yyyy H:S)
-[1] "2026-11-13 15:48"
+Tradeslatest[["Date...Time"]][1]          # 25 Nov most recent trade date is yyyy-mm-dd hh-ss (previously sometimes date is mm-dd-yyyy H:S)
+[1] "2026-11-25 13:45"
+#[1] "2026-11-13 15:48"
 #[1] "2026-10-30 14:42"
 #[1] "2026-10-27 15:31"
 #[1] "2026-10-16 14:10"
 
 # which is the earliest row of data? Is it 600  it's the earliest date, date is yyyy mm dd H:S it is row 600
 Tradeslatest[["Date...Time"]][600]
-[1] "2025-12-18 14:01"
+[1] "2026-01-12 08:37" #  ID no is 33600
+#[1] "2025-12-18 14:01"
 #[1] "2025-11-26 15:10"
 #[1] "2025-11-17 11:21"
 #[1] "2025-11-10 10:50"
+
+Tradeslatest[["Trade.ID"]][1]
+[1] 40823
+> Tradeslatest[["Trade.ID"]][600]
+[1] 33600
+
 
 # rows 571 to 600 are NOT NAs
 
@@ -59,14 +67,16 @@ tail(Tradeslatest,1)
 
 # latest row (first row) the csv file is in reverse date order, dated the latest date as top row and earliest date is bottom row
 Tradeslatest[["Date...Time"]][1]
-[1] "2026-11-13 15:48"
+[1] "2026-11-25 13:45"
+#[1] "2026-11-13 15:48"
 #[1] "2026-10-27 15:31"
 #[1] "2026-10-16 14:10"
 #[1] "2026-10-09 15:14"            # yyyy-mm-dd H S
 
 # check earliest delivery date # it follows date of trade by  2 to 4 days and is in dd-mmm-yy format
 Tradeslatest[["Delivery.Date"]][600]
-[1] "19-Nov-25"
+[1] "14-Jan-26"
+#[1] "19-Nov-25"
 #[1] "14-Nov-25"
 #[1] "12-Nov-25"
 
@@ -75,13 +85,14 @@ class(Tradeslatest[["Date...Time"]][1])
 [1] "character"
 
 as.POSIXct(Tradeslatest[["Date...Time"]][1], format = "%Y-%m-%d %H:%M")
-[1] "2026-11-13 15:48:00 NZDT"
+[1] "2026-11-25 13:45:00 NZDT"
+#[1] "2026-11-13 15:48:00 NZDT"
 #[1] "2026-10-30 14:42:00 NZDT"
 #[1] "2026-10-27 15:31:00 NZDT"
 
-
 strptime(Tradeslatest[["Date...Time"]][1],format= "%Y-%m-%d %H:%M")
-[1] "2026-11-13 15:48:00 NZDT"
+
+#[1] "2026-11-13 15:48:00 NZDT"
 #[1] "2026-10-30 14:42:00 NZDT"
 #[1] "2026-10-27 15:31:00 NZDT"
 
@@ -92,7 +103,7 @@ Tradeslatest[["Date...Time"]] <- as.POSIXct(Tradeslatest[["Date...Time"]], forma
 
 # check date again
 str(Tradeslatest[["Date...Time"]])
-POSIXct[1:600], format: "2026-11-13 15:48:00" "2026-11-13 15:47:00" "2026-11-13 14:52:00" ...
+ POSIXct[1:600], format: "2026-11-25 13:45:00" "2026-11-24 13:45:00" "2026-11-17 12:31:00" ...
 
 # put in date time (not trade number) order
 Tradeslatest <- Tradeslatest[order(Tradeslatest$Date...Time), ]
@@ -110,7 +121,7 @@ dim(Tradeslatest)
 Tradesuniqueall <- read.csv("Tradesuniqueall.csv")
 # check dimensions
 dim(Tradesuniqueall)
-[1] 2444   11
+[1] 2460   11
 str(Tradesuniqueall)
 
 # format to POSIXct (not strptim)e date time NOTE its %Y-%m-%d %H:%M:%S
@@ -131,21 +142,21 @@ class(Tradesuniqueall[["Date...Time"]])
 Tradesuniqueall <- rbind(Tradeslatest, Tradesuniqueall)
 
 dim(Tradesuniqueall)
-[1] 3044   11
+[1] 3060   11
 
 str(Tradesuniqueall)
 
 # check for duplicated trades by trade id number (rows)
 table(duplicated(Tradesuniqueall[["Trade.ID"]]))
 FALSE  TRUE
- 2460   584
+ 2469   591
 
 # remove duplicated rows
 Tradesuniqueall <- Tradesuniqueall[!duplicated(Tradesuniqueall[["Trade.ID"]]), ]
 # check there are no duplicated rows
 table(duplicated(Tradesuniqueall[["Trade.ID"]]))
 FALSE
-2460
+2469
 # that means there are no duplicate trade id numbers and no duplicated rows
 
 # check for any NA
@@ -161,8 +172,7 @@ summary(Tradesuniqueall[["Date...Time"]] )
 
 # check for  NA s in price column
 summary(Tradesuniqueall[["Unit.Price"]] )
-   Min. 1st Qu.  Median    Mean 3rd Qu.    Max.
-  32.25   52.00   57.10   58.91   65.00   90.50
+
 
 # find the NA
 #Tradesuniqueall[is.na(Tradesuniqueall$Unit.Price), ]
@@ -173,11 +183,11 @@ summary(Tradesuniqueall[["Unit.Price"]] )
 # check for duplicated dates? that is ok as multiple trades can occur on any date
 table(duplicated(Tradesuniqueall[["Date...Time"]]))
 FALSE  TRUE
- 1982   478
+ 1987   482
 # check for duplicated Trade ID numbers
 table(duplicated(Tradesuniqueall[["Trade.ID"]]))
 FALSE
- 2460
+ 2469
 # there are none
 
 # arrange in date order
@@ -191,9 +201,9 @@ head(Tradesuniqueall,1)
 # check latest row date
 tail(Tradesuniqueall,1)
   Trade.ID         Date...Time Product Delivery.Date Quantity Unit.Price
-1    40489 2026-11-13 15:48:00  CP-NZU     17-Nov-26       73      49.75
-  Total.Quantity   Value Off.Market.Trade Broker Anonymous
-1             73 3631.75                       N         Y
+1    40823 2026-11-25 13:45:00  CP-NZU     27-Nov-26      150         48
+  Total.Quantity Value Off.Market.Trade Broker Anonymous
+1            150  7200
 
 # Create a .csv formatted data file
 write.csv(Tradesuniqueall, file = "Tradesuniqueall.csv", row.names = FALSE)
@@ -239,13 +249,13 @@ class(as.POSIXct(Tradesuniqueall[["Date...Time"]] ))
 Tradingpricesdataframe <- data.frame(date = as.POSIXct(Tradesuniqueall[["Date...Time"]]), price= Tradesuniqueall[["Unit.Price"]])
 
 str(Tradingpricesdataframe)
-'data.frame':	2460 obs. of  2 variables:
+'data.frame':	2469 obs. of  2 variables:
  $ date : POSIXct, format: "2021-02-17 09:56:00" "2021-03-03 13:18:00" ...
  $ price: num  40 39 39 39 41.1 ...
 
 table(duplicated(Tradingpricesdataframe[["date"]]))
 FALSE  TRUE
- 1982   478
+ 1987   482
 # thats okay as we know multiple trades can happen each day at diiferent hh mm ss
 
 library("ggplot2")
@@ -285,20 +295,24 @@ In zoo(x = uniquetrades[["Unit.Price"]], order.by = uniquetrades[["Date...Time"]
 
 str(uniquetradeszoo)
 ‘zoo’ series from 2021-02-17 09:56:00 to 2026-09-17 12:17:00
-  Data: num [1:2460] 40 39 39 39 41.1 ...
-  Index:  POSIXlt[1:2460], format: "2021-02-17 09:56:00" "2021-03-03 13:18:00" "2021-03-31 13:42:00" ...
+  Data: num [1:2469] 40 39 39 39 41.1 ...
+  Index:  POSIXlt[1:2469], format: "2021-02-17 09:56:00" "2021-03-03 13:18:00" "2021-03-31 13:42:00" ...
 
 tail(uniquetradeszoo,4)
-2026-11-12 15:39:00 2026-11-13 14:52:00 2026-11-13 15:47:00 2026-11-13 15:48:00
-              49.50               49.50               49.50               49.75
+2026-11-17 12:31:00 2026-11-17 12:31:00 2026-11-24 13:45:00 2026-11-25 13:45:00
+               50.0                50.0                47.5                48.0
+Warning message:
+In zoo(rval[i], index(x)[i]) :
+  some methods for “zoo” objects do not work if the index entries in ‘order.by’ are not unique
+
 
 # aggregate by day to get median daily prices
 dailymedianprices <- aggregate(uniquetradeszoo, by=as.Date(time(uniquetradeszoo)), median)
 
 str(dailymedianprices)
 ‘zoo’ series from 2021-02-16 to 2026-10-27
-  Data: num [1:899] 40 39 39 39 41.1 ...
-  Index:  Date[1:899], format: "2021-02-16" "2021-03-03" "2021-03-31" "2021-04-06" "2021-05-16" ...
+  Data: num [1:902] 40 39 39 39 41.1 ...
+  Index:  Date[1:902], format: "2021-02-16" "2021-03-03" "2021-03-31" "2021-04-06" "2021-05-16" ...
 
 # aggregate by year to calculate number of trades per annum
 Tradesuniqueall[["Date"]] <- as.Date(Tradesuniqueall[["Date...Time"]])
@@ -313,13 +327,13 @@ pricesdummy <- rep(1,nrow(Tradesuniqueall))
 str(pricesdummy)
 
 length(Tradesuniqueall[["Year"]])
-[1] 2460
+[1] 2469
 yearfactor <- as.factor(Tradesuniqueall[["Year"]])
 
 str(yearfactor)
  Factor w/ 6 levels "2021","2022",..: 1 1 1 1 1 1 1 1 1 1 ...
 length(yearfactor)
-[1] 2460
+[1] 2469
 
 aggregate(x=pricesdummy, by = list(yearfactor) , sum)
 
@@ -329,16 +343,16 @@ names(tradesperannum) <-c("Year","Trades")
 
 # print number of trades per year
 tradesperannum
- Year Trades
+  Year Trades
 1 2021     37
 2 2022    252
 3 2023    515
 4 2024    548
 5 2025    510
-6 2026    598
+6 2026    607
 
 sum(tradesperannum[2])
-2460
+2469
 
 # create bar chart of trades by year
 svg(filename="NZUtradesEmsTradePoint-720by540.svg", width = 8, height = 6, pointsize = 12, onefile = FALSE, family = "sans", bg = "white", antialias = c("default", "none", "gray", "subpixel"))
@@ -352,7 +366,7 @@ dev.off()
 dailymedianpricesdataframe <- data.frame(date = index(dailymedianprices),price= round(coredata(dailymedianprices),2))
 
 str(dailymedianpricesdataframe)
-'data.frame':	899 obs. of  2 variables:
+'data.frame':	902 obs. of  2 variables:
  $ date : Date, format: "2021-02-16" "2021-03-03" ...
  $ price: num  40 39 39 39 41.1 ...
 
@@ -366,7 +380,7 @@ head(dailymedianpricesdataframe,1)
 1 2021-02-17    40
 tail(dailymedianpricesdataframe,1)
           date price
-899 2026-11-13  49.5
+902 2026-11-25    48
 
 ## chart
 # what should the y axis limit be?
@@ -838,6 +852,8 @@ legend("bottom", inset=c(0.0,0.0) ,bty="n", legend=c("ECMI monthly index","ECQI 
 dev.off()
 
 ## older data files
+[1] "2026-11-21"
+https://www.emstradepoint.co.nz/documents/977/NZUTrades_JZm4YBR.csv
 [1] "2026-10-31"
 https://www.emstradepoint.co.nz/documents/977/NZUTrades_YyAI1I4.csv
 [1] "2026-10-24"
